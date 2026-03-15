@@ -1,0 +1,278 @@
+# Custom dircolors configuration
+# Directories: GREEN (no background)
+# Dotfiles: ORANGE (using 256-color: 208)
+# Compressed: RED
+# Works for both light and dark themes by avoiding background colors
+
+# Terminal types
+TERM Eterm
+TERM ansi
+TERM *color*
+TERM con[0-9]*x[0-9]*
+TERM cons25
+TERM console
+TERM cygwin
+TERM dtterm
+TERM gnome
+TERM hurd
+TERM jfbterm
+TERM konsole
+TERM kterm
+TERM linux
+TERM linux-c
+TERM mlterm
+TERM putty
+TERM rxvt*
+TERM screen*
+TERM st
+TERM terminator
+TERM tmux*
+TERM vt100
+TERM xterm*
+TERM mintty
+
+# Attribute codes:
+# 00=none 01=bold 04=underscore 05=blink 07=reverse 08=concealed
+# Text color codes (standard 8):
+# 30=black 31=red 32=green 33=yellow 34=blue 35=magenta 36=cyan 37=white
+# 256-color: 38;5;N where N is 0-255
+# True orange in 256-color: 38;5;208 or 38;5;214
+
+# Core file types - NO BACKGROUND COLORS for readability
+RESET 0
+NORMAL 00
+FILE 00
+DIR 01;32                    # Directories: BOLD GREEN
+LINK 01;36                   # Symbolic links: bold cyan
+MULTIHARDLINK 00
+FIFO 33                      # Pipes: yellow (no background)
+SOCK 01;35                   # Sockets: bold magenta
+DOOR 01;35
+BLK 01;33                    # Block devices: bold yellow
+CHR 01;33                    # Character devices: bold yellow
+ORPHAN 01;31                 # Orphan symlinks: bold red
+MISSING 01;31                # Missing files: bold red
+SETUID 01;37;41              # setuid: white on red (security highlight)
+SETGID 01;30;43              # setgid: black on yellow (security highlight)
+CAPABILITY 01;37;41
+STICKY_OTHER_WRITABLE 01;32  # Sticky+writable: bold green (no background)
+OTHER_WRITABLE 01;32         # Other writable: bold green (no background)
+STICKY 01;34                 # Sticky: bold blue
+EXEC 01;32                   # Executables: bold green
+
+# ============================================
+# COMPRESSED / ARCHIVE FILES - RED
+# ============================================
+.tar 01;31
+.tgz 01;31
+.arc 01;31
+.arj 01;31
+.taz 01;31
+.lha 01;31
+.lz4 01;31
+.lzh 01;31
+.lzma 01;31
+.tlz 01;31
+.txz 01;31
+.tzo 01;31
+.t7z 01;31
+.zip 01;31
+.z 01;31
+.dz 01;31
+.gz 01;31
+.lrz 01;31
+.lz 01;31
+.lzo 01;31
+.xz 01;31
+.zst 01;31
+.tzst 01;31
+.bz2 01;31
+.bz 01;31
+.tbz 01;31
+.tbz2 01;31
+.tz 01;31
+.deb 01;31
+.rpm 01;31
+.jar 01;31
+.war 01;31
+.ear 01;31
+.sar 01;31
+.rar 01;31
+.alz 01;31
+.ace 01;31
+.zoo 01;31
+.cpio 01;31
+.7z 01;31
+.rz 01;31
+.cab 01;31
+.wim 01;31
+.swm 01;31
+.dwm 01;31
+.esd 01;31
+.apk 01;31
+.gem 01;31
+
+# ============================================
+# IMAGE FILES - Magenta
+# ============================================
+.jpg 01;35
+.jpeg 01;35
+.mjpg 01;35
+.mjpeg 01;35
+.gif 01;35
+.bmp 01;35
+.pbm 01;35
+.pgm 01;35
+.ppm 01;35
+.tga 01;35
+.xbm 01;35
+.xpm 01;35
+.tif 01;35
+.tiff 01;35
+.png 01;35
+.svg 01;35
+.svgz 01;35
+.mng 01;35
+.pcx 01;35
+.ico 01;35
+.webp 01;35
+
+# ============================================
+# VIDEO FILES - Magenta bold
+# ============================================
+.mov 01;35
+.mpg 01;35
+.mpeg 01;35
+.m2v 01;35
+.mkv 01;35
+.webm 01;35
+.ogm 01;35
+.mp4 01;35
+.m4v 01;35
+.mp4v 01;35
+.vob 01;35
+.qt 01;35
+.nuv 01;35
+.wmv 01;35
+.asf 01;35
+.rm 01;35
+.rmvb 01;35
+.flc 01;35
+.avi 01;35
+.fli 01;35
+.flv 01;35
+.gl 01;35
+.dl 01;35
+.xcf 01;35
+.xwd 01;35
+.yuv 01;35
+.cgm 01;35
+.emf 01;35
+.ogv 01;35
+.ogx 01;35
+
+# ============================================
+# AUDIO FILES - Cyan
+# ============================================
+.aac 00;36
+.au 00;36
+.flac 00;36
+.m4a 00;36
+.mid 00;36
+.midi 00;36
+.mka 00;36
+.mp3 00;36
+.mpc 00;36
+.ogg 00;36
+.ra 00;36
+.wav 00;36
+.oga 00;36
+.opus 00;36
+.spx 00;36
+.xspf 00;36
+
+# ============================================
+# DOCUMENT FILES - White/Default
+# ============================================
+.pdf 00;37
+.doc 00;37
+.docx 00;37
+.xls 00;37
+.xlsx 00;37
+.ppt 00;37
+.pptx 00;37
+.odt 00;37
+.ods 00;37
+.odp 00;37
+
+# ============================================
+# DOTFILES / HIDDEN FILES - ORANGE (38;5;208)
+# Common configuration and hidden files
+# Note: Directories starting with . still show as green
+# ============================================
+# Git files
+.gitignore 38;5;208
+.gitattributes 38;5;208
+.gitmodules 38;5;208
+.gitconfig 38;5;208
+.gitmessage 38;5;208
+
+# Editor configs
+.editorconfig 38;5;208
+.prettierrc 38;5;208
+.prettierignore 38;5;208
+.eslintrc 38;5;208
+.eslintignore 38;5;208
+.stylelintrc 38;5;208
+
+# Shell configs
+.bashrc 38;5;208
+.bash_profile 38;5;208
+.bash_aliases 38;5;208
+.bash_history 38;5;208
+.zshrc 38;5;208
+.zprofile 38;5;208
+.profile 38;5;208
+.inputrc 38;5;208
+
+# Environment files
+.env 38;5;208
+.envrc 38;5;208
+
+# Docker files
+.dockerignore 38;5;208
+
+# Node/NPM
+.npmrc 38;5;208
+.npmignore 38;5;208
+.nvmrc 38;5;208
+.node-version 38;5;208
+.yarnrc 38;5;208
+
+# Python
+.python-version 38;5;208
+
+# Ruby
+.ruby-version 38;5;208
+.rubocop.yml 38;5;208
+
+# Tool configs
+.htaccess 38;5;208
+.htpasswd 38;5;208
+.mailmap 38;5;208
+.clang-format 38;5;208
+
+# macOS
+.DS_Store 38;5;208
+
+# IDE/Editor specific
+.vimrc 38;5;208
+.nanorc 38;5;208
+
+# AWS/Cloud
+.aws 38;5;208
+
+# Misc dotfiles
+.hidden 38;5;208
+.secret 38;5;208
+.credentials 38;5;208

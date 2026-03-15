@@ -1,0 +1,9 @@
+# Machine-specific files (not synced)
+.bashrc.local
+
+# Backup directories created by install.sh
+dotfiles_backup_*/
+
+# OS generated files
+.DS_Store
+Thumbs.db

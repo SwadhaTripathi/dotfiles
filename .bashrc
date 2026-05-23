@@ -81,7 +81,67 @@ fi
 [[ "$OS_TYPE" != "Mac" ]] && alias ls='ls --color=auto'
 
 # ============================================
+# CLAUDE CODE INTEGRATIONS
+# ============================================
+# Wrap `claude` so `claude agents` also opens the local subagent web
+# dashboard (~/.claude/dashboard/web.py). All other subcommands pass
+# through unchanged via `command claude "$@"`.
+claude() {
+    if [[ "$1" == "agents" ]]; then
+        _claude_dashboard_ensure
+    fi
+    command claude "$@"
+}
+
+# Idempotently ensure the dashboard is up; open a browser tab pointing at it.
+# Uses a python socket probe (no netstat parsing) so it works the same on
+# Windows/Git Bash, Linux, and macOS.
+_claude_dashboard_ensure() {
+    local web_py="$HOME/.claude/dashboard/web.py"
+    [[ -f "$web_py" ]] || {
+        echo "[claude wrapper] dashboard not installed at $web_py" >&2
+        return 0
+    }
+
+    # Returns the first listening port in 3050..3059, or empty.
+    local port
+    port=$(python -c '
+import socket, sys
+for p in range(3050, 3060):
+    s = socket.socket(); s.settimeout(0.05)
+    try:
+        s.connect(("127.0.0.1", p)); print(p); sys.exit(0)
+    except OSError: pass
+    finally: s.close()
+sys.exit(1)
+' 2>/dev/null)
+
+    if [[ -n "$port" ]]; then
+        # Already running — just pop a fresh browser tab.
+        _claude_open_url "http://localhost:$port"
+        return 0
+    fi
+
+    # Launch detached so the dashboard outlives this terminal. The dashboard
+    # itself runs webbrowser.open() on startup, so the tab opens on its own.
+    # IDLE_SHUTDOWN_SEC=0 disables the watchdog (auto-launched ⇒ keep alive).
+    (IDLE_SHUTDOWN_SEC=0 nohup python "$web_py" \
+        > "$HOME/.claude/dashboard/web.log" 2>&1 &)
+}
+
+# Cross-platform "open URL in default browser".
+_claude_open_url() {
+    local url="$1"
+    case "$OS_TYPE" in
+        Windows) cmd //c start "" "$url" >/dev/null 2>&1 ;;
+        Mac)     open "$url" >/dev/null 2>&1 ;;
+        Linux)   xdg-open "$url" >/dev/null 2>&1 ;;
+    esac
+}
+
+# ============================================
 # LOCAL OVERRIDES (machine-specific, not synced)
 # ============================================
 # Create ~/.bashrc.local for machine-specific settings
 [[ -f ~/.bashrc.local ]] && source ~/.bashrc.local
+export PATH="$LOCALAPPDATA/Zellij:$PATH"

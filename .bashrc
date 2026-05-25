@@ -87,10 +87,29 @@ fi
 # dashboard (~/.claude/dashboard/web.py). All other subcommands pass
 # through unchanged via `command claude "$@"`.
 claude() {
-    if [[ "$1" == "agents" ]]; then
-        _claude_dashboard_ensure
-    fi
-    command claude "$@"
+    # Defensive wrapper. Uses bash's POSIX inline-prefix syntax
+    # `VAR1=val1 VAR2=val2 cmd` which sets the vars only for the child
+    # process — no `env` utility, no subshell, no PTY issues on Cygwin/Git
+    # Bash. The calling shell's env is unchanged.
+    #
+    # CLAUDE_CODE_DISABLE_AGENT_VIEW=1        -> fix for the "claude agents"
+    #   tab title. Disables Claude Code's agent-view subsystem (built-in
+    #   `claude agents` subcommand, --bg flag, /background slash command,
+    #   on-demand daemon). Hook-based Subagent Dashboard is unaffected.
+    # CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1    -> belt-and-suspenders for
+    #   any other title-setting paths.
+    #
+    # To get agent-view features back, use `cloude` or remove these vars.
+    #
+    # Dashboard auto-launch disabled (2026-05-24). To re-enable, uncomment:
+    # if [[ "$1" == "agents" ]]; then _claude_dashboard_ensure; fi
+    CLAUDE_CODE_DISABLE_AGENT_VIEW=1 CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1 command claude "$@"
+}
+
+# `cloude`: run Claude Code with experimental Agent Teams mode enabled for
+# this invocation only. Tab title reads "claude agents" while active.
+cloude() {
+    CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 command claude "$@"
 }
 
 # Idempotently ensure the dashboard is up; open a browser tab pointing at it.

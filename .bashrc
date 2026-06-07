@@ -35,7 +35,9 @@ if [[ "$OS_TYPE" == "Windows" ]]; then
     export OLLAMA_HOST=0.0.0.0
 
     # Source LLM fallback if exists
-    [[ -f ~/.llm-fallback.sh ]] && source ~/.llm-fallback.sh
+    # DISABLED 2026-05-28: was sourcing on every shell start; ask/ask-local/ask-bedrock
+    # functions removed. Re-enable by uncommenting if you want the LLM CLI back.
+    # [[ -f ~/.llm-fallback.sh ]] && source ~/.llm-fallback.sh
 
 elif [[ "$OS_TYPE" == "Linux" ]]; then
     # Ubuntu specific
@@ -43,7 +45,8 @@ elif [[ "$OS_TYPE" == "Linux" ]]; then
     alias aider='aider --model ollama/qwen3-coder:30b'
 
     # Source LLM fallback if exists
-    [[ -f ~/.llm-fallback.sh ]] && source ~/.llm-fallback.sh
+    # DISABLED 2026-05-28 (Linux branch — kept disabled to match Windows for consistency)
+    # [[ -f ~/.llm-fallback.sh ]] && source ~/.llm-fallback.sh
 
 elif [[ "$OS_TYPE" == "Mac" ]]; then
     # macOS specific
@@ -57,7 +60,8 @@ elif [[ "$OS_TYPE" == "Mac" ]]; then
     fi
 
     # Source LLM fallback if exists
-    [[ -f ~/.llm-fallback.sh ]] && source ~/.llm-fallback.sh
+    # DISABLED 2026-05-28 (Mac branch — kept disabled to match Windows for consistency)
+    # [[ -f ~/.llm-fallback.sh ]] && source ~/.llm-fallback.sh
 fi
 
 # ============================================
@@ -99,17 +103,11 @@ claude() {
     # CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1    -> belt-and-suspenders for
     #   any other title-setting paths.
     #
-    # To get agent-view features back, use `cloude` or remove these vars.
+    # To get agent-view features back for one run, bypass this wrapper: command claude
     #
     # Dashboard auto-launch disabled (2026-05-24). To re-enable, uncomment:
     # if [[ "$1" == "agents" ]]; then _claude_dashboard_ensure; fi
     CLAUDE_CODE_DISABLE_AGENT_VIEW=1 CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1 command claude "$@"
-}
-
-# `cloude`: run Claude Code with experimental Agent Teams mode enabled for
-# this invocation only. Tab title reads "claude agents" while active.
-cloude() {
-    CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 command claude "$@"
 }
 
 # Idempotently ensure the dashboard is up; open a browser tab pointing at it.
